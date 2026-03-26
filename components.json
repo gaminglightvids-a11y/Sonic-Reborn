@@ -1,0 +1,116 @@
+import React, { useState, useEffect } from "react";
+import MainMenu from "./components/MainMenu";
+import SaveFileMenu from "./components/SaveFileMenu";
+import CharacterSelect from "./components/CharacterSelect";
+import MusicManager from "./components/MusicManager";
+
+type GameScreen = "main-menu" | "new-game" | "load-game" | "character-select" | "game";
+
+function App() {
+  const [currentScreen, setCurrentScreen] = useState<GameScreen>("main-menu");
+  const [hasGameData, setHasGameData] = useState(false);
+  const [selectedFileId, setSelectedFileId] = useState<number | null>(null);
+
+  // Check for existing game data on mount
+  useEffect(() => {
+    // Force clear all save data completely
+    localStorage.removeItem("sonicAdventure3_saveFiles");
+    setHasGameData(false);
+    
+    // Also clear any other potential save keys
+    localStorage.removeItem("sonicAdventure3_saves");
+    localStorage.removeItem("sonic_saves");
+    localStorage.removeItem("saveFiles");
+  }, []);
+
+  const handleNewGame = () => {
+    setCurrentScreen("new-game");
+  };
+
+  const handleLoadGame = () => {
+    setCurrentScreen("load-game");
+  };
+
+  const handleContinue = () => {
+    // Find the most recent save file and continue
+    setCurrentScreen("game");
+  };
+
+  const handleSelectFile = (fileId: number) => {
+    setSelectedFileId(fileId);
+    setCurrentScreen("character-select");
+  };
+
+  const handleSelectCharacter = (character: string) => {
+    // Save the character selection and start the game
+    if (selectedFileId !== null) {
+      const saveData = {
+        id: selectedFileId,
+        exists: true,
+        character,
+        level: "Green Hill Zone - Act 1",
+        time: "00:00:00",
+        createdAt: new Date().toISOString(),
+      };
+      
+      // Initialize save files array if it doesn't exist
+      let existingSaves = [];
+      const savedGameData = localStorage.getItem("sonicAdventure3_saveFiles");
+      if (savedGameData) {
+        try {
+          existingSaves = JSON.parse(savedGameData);
+        } catch (error) {
+          existingSaves = Array(8).fill(null).map((_, i) => ({ id: i, exists: false }));
+        }
+      } else {
+        existingSaves = Array(8).fill(null).map((_, i) => ({ id: i, exists: false }));
+      }
+      
+      // Ensure array has 8 slots
+      while (existingSaves.length < 8) {
+        existingSaves.push({ id: existingSaves.length, exists: false });
+      }
+      
+      existingSaves[selectedFileId] = saveData;
+      localStorage.setItem("sonicAdventure3_saveFiles", JSON.stringify(existingSaves));
+      setHasGameData(true);
+    }
+    setCurrentScreen("game");
+  };
+
+  const handleBackToMenu = () => {
+    setCurrentScreen("main-menu");
+  };
+
+  const renderCurrentScreen = () => {
+    switch (currentScreen) {
+      case "main-menu":
+        return <MainMenu onSelectNewGame={handleNewGame} onSelectLoadGame={handleLoadGame} onSelectContinue={handleContinue} onSelectExtras={() => {}} onSelectOptions={() => {}} hasGameData={hasGameData} />;
+      case "new-game":
+      case "load-game":
+        return <SaveFileMenu onSelectFile={handleSelectFile} onBack={handleBackToMenu} />;
+      case "character-select":
+        return <CharacterSelect onSelectCharacter={handleSelectCharacter} onBack={handleBackToMenu} />;
+      case "game":
+        return (
+          <div className="game-screen">
+            <h1>GAME STARTED</h1>
+            <p>Character: {selectedFileId !== null ? `File ${selectedFileId + 1}` : 'Unknown'}</p>
+            <button onClick={handleBackToMenu}>Back to Menu</button>
+          </div>
+        );
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="game-container">
+      <MusicManager currentScreen={currentScreen} />
+      {renderCurrentScreen()}
+    </div>
+  );
+}
+
+export default App;
+

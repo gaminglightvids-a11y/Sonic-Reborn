@@ -1,0 +1,27 @@
+components.json
+index.html
+package.json
+tsconfig.json
+vite.config.ts
+.replit-artifact\artifact.toml
+public\favicon.svg
+public\knuckles.png
+public\opengraph.jpg
+public\save-bgm.mp3
+public\sonic.png
+public\tails.png
+public\characters\README.md
+public\characters\sonic.png
+public\images\character-select-screen.png
+public\images\data-select-screen.png
+public\images\data-select-title.png
+public\images\main-menu-screen.png
+public\images\README.md
+src\App.tsx
+src\index.css
+src\main.tsx
+src\components\CharacterSelect.tsx
+src\components\MainMenu.tsx
+src\components\MusicManager.tsx
+src\components\SaveFileMenu.tsx
+src\components\Sonic Adventure 3.code-workspace

@@ -1,0 +1,88 @@
+{
+  "hash": "a95a8522",
+  "configHash": "a65acc4a",
+  "lockfileHash": "d8729184",
+  "browserHash": "588d2652",
+  "optimized": {
+    "react": {
+      "src": "../../../../../node_modules/.pnpm/react@19.1.0/node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "072aec14",
+      "needsInterop": true
+    },
+    "react-dom": {
+      "src": "../../../../../node_modules/.pnpm/react-dom@19.1.0_react@19.1.0/node_modules/react-dom/index.js",
+      "file": "react-dom.js",
+      "fileHash": "8c4810e6",
+      "needsInterop": true
+    },
+    "react/jsx-dev-runtime": {
+      "src": "../../../../../node_modules/.pnpm/react@19.1.0/node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "1ec4b4d0",
+      "needsInterop": true
+    },
+    "react/jsx-runtime": {
+      "src": "../../../../../node_modules/.pnpm/react@19.1.0/node_modules/react/jsx-runtime.js",
+      "file": "react_jsx-runtime.js",
+      "fileHash": "090a5389",
+      "needsInterop": true
+    },
+    "@react-three/drei": {
+      "src": "../../../../../node_modules/.pnpm/@react-three+drei@10.7.7_@r_92d69eafda1c3518f175acb3e2e47300/node_modules/@react-three/drei/index.js",
+      "file": "@react-three_drei.js",
+      "fileHash": "4c071f78",
+      "needsInterop": false
+    },
+    "@react-three/fiber": {
+      "src": "../../../../../node_modules/.pnpm/@react-three+fiber@9.5.0_@t_960e76de5a8074995d83b395d52c4697/node_modules/@react-three/fiber/dist/react-three-fiber.esm.js",
+      "file": "@react-three_fiber.js",
+      "fileHash": "23c0ab37",
+      "needsInterop": false
+    },
+    "react-dom/client": {
+      "src": "../../../../../node_modules/.pnpm/react-dom@19.1.0_react@19.1.0/node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "874b3836",
+      "needsInterop": true
+    },
+    "three": {
+      "src": "../../../../../node_modules/.pnpm/three@0.183.2/node_modules/three/build/three.module.js",
+      "file": "three.js",
+      "fileHash": "3c04682e",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "hls-4VMKQHDF": {
+      "file": "hls-4VMKQHDF.js"
+    },
+    "vision_bundle-YVF4FNAE": {
+      "file": "vision_bundle-YVF4FNAE.js"
+    },
+    "chunk-BOER2HAD": {
+      "file": "chunk-BOER2HAD.js"
+    },
+    "chunk-AE322PLF": {
+      "file": "chunk-AE322PLF.js"
+    },
+    "chunk-OUZEF5U7": {
+      "file": "chunk-OUZEF5U7.js"
+    },
+    "chunk-GZ3GGM7A": {
+      "file": "chunk-GZ3GGM7A.js"
+    },
+    "chunk-ZPAKAAQN": {
+      "file": "chunk-ZPAKAAQN.js"
+    },
+    "chunk-KC53NVYV": {
+      "file": "chunk-KC53NVYV.js"
+    },
+    "chunk-L2UN6BKD": {
+      "file": "chunk-L2UN6BKD.js"
+    },
+    "chunk-G3PMV62Z": {
+      "file": "chunk-G3PMV62Z.js"
+    }
+  }
+}
